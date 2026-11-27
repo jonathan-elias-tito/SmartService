@@ -4,30 +4,41 @@ import org.springframework.stereotype.Service;
 
 import com.SmartService.SmartService_api.Repository.MessageRepository;
 import com.SmartService_api.Entities.Message;
+import com.SmartService_api.Entities.MessageSector;
 import com.SmartService_api.Entities.MessageStatus;
-
-
-
 
 @Service
 public class MessageService {
 	MessageRepository messageRepository;
-	public MessageService(MessageRepository messageRepository) {
-this.messageRepository=messageRepository;}
 
-	public  Message saveMessage(Message message) {
-	try {	if(message == null) {
-			Message realMessage = message;
-			realMessage.setStatusMessage(MessageStatus.NAOLIDA_IA);
-			realMessage.setRetryCount(0);
-		}
-		return messageRepository.save(message);
-	}catch(IllegalArgumentException e) {throw new IllegalArgumentException(e.getMessage());} 
+	public MessageService(MessageRepository messageRepository) {
+		this.messageRepository = messageRepository;
 	}
+
+	public Message saveMessage(Message message) {
+			if (message == null) {
+				throw new IllegalArgumentException("Erro");
+			}
+			message.setStatusMessage(MessageStatus.NAOLIDA_IA);
+			message.setRetryCount(0);
+			
+
+			messageRepository.save(message);
+		return fakeIA(message);
+	}
+
 	public Message fakeIA(Message message) {
 		try {
-			if(message.getMessage()=="RH") {
-				message.setSectorMessageSector(null);;
+			if (message.getMessage().equalsIgnoreCase("ferias".toUpperCase())) {
+				message.setSectorMessageSector(MessageSector.RH);
+				message.setStatusMessage(MessageStatus.DEFINIDA);
 			}
+
+		} catch (Exception e) {
+			message.setRetryCount(message.getRetryCount() + 1);
+			message.setStatusMessage(MessageStatus.ERRO_IA);
+			message.setLastError(e.getMessage());
 		}
-	}}
+		return messageRepository.save(message);
+	}
+}
