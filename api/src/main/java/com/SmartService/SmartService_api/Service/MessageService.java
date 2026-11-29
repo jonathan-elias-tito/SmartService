@@ -1,5 +1,7 @@
 package com.SmartService.SmartService_api.Service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.SmartService.SmartService_api.Repository.MessageRepository;
@@ -16,14 +18,13 @@ public class MessageService {
 	}
 
 	public Message saveMessage(Message message) {
-			if (message == null) {
-				throw new IllegalArgumentException("Erro");
-			}
-			message.setStatusMessage(MessageStatus.NAOLIDA_IA);
-			message.setRetryCount(0);
-			
+		if (message == null) {
+			throw new IllegalArgumentException("Erro");
+		}
+		message.setStatusMessage(MessageStatus.NAOLIDA_IA);
+		message.setRetryCount(0);
 
-			messageRepository.save(message);
+		messageRepository.save(message);
 		return fakeIA(message);
 	}
 
@@ -40,5 +41,14 @@ public class MessageService {
 			message.setLastError(e.getMessage());
 		}
 		return messageRepository.save(message);
+	}
+
+	public List<Message> findByStatusMessage(MessageStatus statusMessage) {
+		if (statusMessage == null) {
+			throw new IllegalArgumentException("status not found");
+		}
+		List<Message> list = messageRepository.findByStatusMessage(statusMessage);
+
+		return list;
 	}
 }
