@@ -8,6 +8,7 @@ class SmartServiceApiApplicationTests {
 
 	@Test
 	void contextLoads() {
+		
 	}
 
 }
