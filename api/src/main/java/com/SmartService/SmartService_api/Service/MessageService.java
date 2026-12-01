@@ -3,19 +3,26 @@ package com.SmartService.SmartService_api.Service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import com.SmartService.SmartService_api.Repository.MessageRepository;
+import com.SmartService.SmartService_api.SmartServiceApiApplication;
 import com.SmartService_api.Entities.Message;
 import com.SmartService_api.Entities.MessageSector;
 import com.SmartService_api.Entities.MessageStatus;
 
 @Service
+@EnableScheduling
 public class MessageService {
+
+    private final SmartService_api.SmartServiceApiApplication smartServiceApiApplication;
 	MessageRepository messageRepository;
 
-	public MessageService(MessageRepository messageRepository) {
+	public MessageService(MessageRepository messageRepository, SmartService_api.SmartServiceApiApplication smartServiceApiApplication) {
 		this.messageRepository = messageRepository;
+		this.smartServiceApiApplication = smartServiceApiApplication;
 	}
 
 	public Message saveMessage(Message message) {
@@ -69,11 +76,32 @@ public class MessageService {
 		Message message = findById(id);
 		if (message.getStatusMessage() == MessageStatus.NAOLIDA_IA) {
 			message.setStatusMessage(MessageStatus.LIDA_MANUALMENTE);
-		}else {
+		} else {
 			throw new IllegalStateException("not routelly manualy");
 		}
 
 		return messageRepository.save(message);
+	}
+
+	@Scheduled(fixedDelay = 30000)
+	public void retryPendingMessages() {
+		List<Message> list = findByStatusMessage(MessageStatus.NAOLIDA_IA);
+		for (Message obj : list) {
+			if (obj.getRetryCount() <= 3) {
+				try {
+					fakeIA(obj);
+					messageRepository.save(obj);
+				} catch (Exception e) {
+					obj.setStatusMessage(MessageStatus.NAOLIDA_IA);
+					messageRepository.save(obj);
+				}
+			}else {
+				System.out.println("Timeout");
+				obj.setStatusMessage(MessageStatus.ERROR);
+				messageRepository.save(obj);
+			
+			}
+		}
 	}
 
 }
