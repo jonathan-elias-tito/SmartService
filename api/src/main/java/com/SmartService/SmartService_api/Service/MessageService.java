@@ -1,6 +1,7 @@
 package com.SmartService.SmartService_api.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -50,5 +51,17 @@ public class MessageService {
 		List<Message> list = messageRepository.findByStatusMessage(statusMessage);
 
 		return list;
+	}
+
+	public Message findById(Long id) {
+		if (id == null || id < 0) {
+			throw new IllegalArgumentException("Id not found");
+		}
+		Optional<Message> optionalMessageId = messageRepository.findById(id);
+		if (optionalMessageId.isEmpty()) {
+			throw new IllegalArgumentException("Id not found");
+		}
+		Message messageId = optionalMessageId.get();
+		return messageId;
 	}
 }
