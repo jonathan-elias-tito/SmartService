@@ -38,7 +38,7 @@ public class MessageService {
 
 		} catch (Exception e) {
 			message.setRetryCount(message.getRetryCount() + 1);
-			message.setStatusMessage(MessageStatus.ERRO_IA);
+			message.setStatusMessage(MessageStatus.NAOLIDA_IA);
 			message.setLastError(e.getMessage());
 		}
 		return messageRepository.save(message);
@@ -64,4 +64,16 @@ public class MessageService {
 		Message messageId = optionalMessageId.get();
 		return messageId;
 	}
+
+	public Message routeManually(Long id) {
+		Message message = findById(id);
+		if (message.getStatusMessage() == MessageStatus.NAOLIDA_IA) {
+			message.setStatusMessage(MessageStatus.LIDA_MANUALMENTE);
+		}else {
+			throw new IllegalStateException("not routelly manualy");
+		}
+
+		return messageRepository.save(message);
+	}
+
 }
