@@ -8,7 +8,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import com.SmartService.SmartService_api.Repository.MessageRepository;
-import com.SmartService.SmartService_api.SmartServiceApiApplication;
 import com.SmartService_api.Entities.Message;
 import com.SmartService_api.Entities.MessageSector;
 import com.SmartService_api.Entities.MessageStatus;
@@ -17,12 +16,10 @@ import com.SmartService_api.Entities.MessageStatus;
 @EnableScheduling
 public class MessageService {
 
-    private final SmartService_api.SmartServiceApiApplication smartServiceApiApplication;
-	MessageRepository messageRepository;
+	private final MessageRepository messageRepository;
 
-	public MessageService(MessageRepository messageRepository, SmartService_api.SmartServiceApiApplication smartServiceApiApplication) {
+	public MessageService(MessageRepository messageRepository) {
 		this.messageRepository = messageRepository;
-		this.smartServiceApiApplication = smartServiceApiApplication;
 	}
 
 	public Message saveMessage(Message message) {
@@ -95,11 +92,11 @@ public class MessageService {
 					obj.setStatusMessage(MessageStatus.NAOLIDA_IA);
 					messageRepository.save(obj);
 				}
-			}else {
+			} else {
 				System.out.println("Timeout");
 				obj.setStatusMessage(MessageStatus.ERROR);
 				messageRepository.save(obj);
-			
+
 			}
 		}
 	}
