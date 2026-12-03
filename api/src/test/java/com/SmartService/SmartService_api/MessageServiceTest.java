@@ -1,4 +1,4 @@
-package com.SmartService.SmartService_api.Service;
+package com.SmartService.SmartService_api;
 
 import static org.mockito.Mockito.when;
 
@@ -9,12 +9,13 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.SmartService.SmartService_api.Repository.MessageRepository;
+import com.SmartService.SmartService_api.Service.MessageService;
 import com.SmartService_api.Entities.Message;
 import com.SmartService_api.Entities.MessageSector;
 import com.SmartService_api.Entities.MessageStatus;
 
 @ExtendWith(MockitoExtension.class)
-class MessageServiceTests {
+class MessageServiceTest {
 
 	@Mock
 	MessageRepository messageRepository;
