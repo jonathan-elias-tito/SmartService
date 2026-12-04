@@ -8,6 +8,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import com.SmartService.SmartService_api.Repository.MessageRepository;
+import com.SmartService.SmartService_api.SmartServiceApiApplication;
 import com.SmartService_api.Entities.Message;
 import com.SmartService_api.Entities.MessageSector;
 import com.SmartService_api.Entities.MessageStatus;
@@ -16,9 +17,11 @@ import com.SmartService_api.Entities.MessageStatus;
 @EnableScheduling
 public class MessageService {
 
+
 	private final MessageRepository messageRepository;
 
-	public MessageService(MessageRepository messageRepository) {
+	public MessageService(MessageRepository messageRepository)
+ {
 		this.messageRepository = messageRepository;
 	}
 
@@ -35,8 +38,15 @@ public class MessageService {
 
 	public Message fakeIA(Message message) {
 		try {
-			if (message.getMessage().equalsIgnoreCase("ferias".toUpperCase())) {
+			if (message.getMessage().equalsIgnoreCase("ferias")) {
 				message.setSectorMessageSector(MessageSector.RH);
+				message.setStatusMessage(MessageStatus.DEFINIDA);
+
+			} else if (message.getMessage().equalsIgnoreCase("financeiro")) {
+				message.setSectorMessageSector(MessageSector.FINCANCEIRO);
+				message.setStatusMessage(MessageStatus.DEFINIDA);
+			} else if (message.getMessage().equalsIgnoreCase("judicial")) {
+				message.setSectorMessageSector(MessageSector.JUDICIAL);
 				message.setStatusMessage(MessageStatus.DEFINIDA);
 			}
 

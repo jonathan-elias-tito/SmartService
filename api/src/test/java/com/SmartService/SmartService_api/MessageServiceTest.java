@@ -1,7 +1,9 @@
 package com.SmartService.SmartService_api;
 
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -24,14 +26,36 @@ class MessageServiceTest {
 	MessageService messageService;
 
 	@Test
-
-
-	public void testeDeMensagem() {
-		Message messageTest = new Message(1L, "ferias", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 1,
+	public void DefinitionStatusMessageRH() {
+		Message messageRH = new Message(1L, "ferias", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 1,
 				"Nao definido");
-		when(messageRepository.save(messageTest)).thenReturn(messageTest);
+		when(messageRepository.save(messageRH)).thenReturn(messageRH);
+		Message resultRH = messageService.fakeIA(messageRH);
+		Assertions.assertEquals(MessageSector.RH, resultRH.getSectorMessageSector());
+		Assertions.assertEquals(MessageStatus.DEFINIDA, resultRH.getStatusMessage());
+		verify(messageRepository).save(resultRH);
 
-		Message result = messageService.fakeIA(messageTest);
 	}
 
+	@Test
+	public void DefinitionofStatusMessageaJUD() {
+		Message messageJUD = new Message(2L, "judicial", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 1,
+				"Nao definido");
+		when(messageRepository.save(messageJUD)).thenReturn(messageJUD);
+		Message resultJUD = messageService.fakeIA(messageJUD);
+		Assertions.assertEquals(MessageSector.JUDICIAL, resultJUD.getSectorMessageSector());
+		Assertions.assertEquals(MessageStatus.DEFINIDA, resultJUD.getStatusMessage());
+		verify(messageRepository).save(resultJUD);
+	}
+
+	@Test
+	public void DefinitionofStatusMessageaFINC() {
+		Message messageFINC = new Message(3L, "financeiro", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 1,
+				"Nao definido");
+		when(messageRepository.save(messageFINC)).thenReturn(messageFINC);
+		Message resultFINC = messageService.fakeIA(messageFINC);
+		Assertions.assertEquals(MessageSector.FINCANCEIRO, resultFINC.getSectorMessageSector());
+		Assertions.assertEquals(MessageStatus.DEFINIDA, resultFINC.getStatusMessage());
+		verify(messageRepository).save(resultFINC);
+	}
 }
