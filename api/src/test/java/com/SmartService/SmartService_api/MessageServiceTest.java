@@ -58,4 +58,19 @@ class MessageServiceTest {
 		Assertions.assertEquals(MessageStatus.DEFINIDA, resultFINC.getStatusMessage());
 		verify(messageRepository).save(resultFINC);
 	}
+
+	@Test
+	public void fakeErrors() {
+		Message message = new Message(4L, "tecnologia", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 1,
+				"Nao definido");
+		when(messageRepository.save(message)).thenReturn(message);
+		message = messageService.fakeIA(message);
+		Assertions.assertEquals(MessageSector.INDEFINIDO, message.getSectorMessageSector());
+		Assertions.assertEquals(MessageStatus.NAOLIDA_IA, message.getStatusMessage());
+		Assertions.assertEquals("Setor nao encontrado", message.getLastError());
+		verify(messageRepository).save(message);
+		System.out.println(message.getSectorMessageSector());
+		System.out.println(message.getStatusMessage());
+		System.out.println(message.getLastError());
+	}
 }

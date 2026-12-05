@@ -17,11 +17,9 @@ import com.SmartService_api.Entities.MessageStatus;
 @EnableScheduling
 public class MessageService {
 
-
 	private final MessageRepository messageRepository;
 
-	public MessageService(MessageRepository messageRepository)
- {
+	public MessageService(MessageRepository messageRepository) {
 		this.messageRepository = messageRepository;
 	}
 
@@ -50,9 +48,16 @@ public class MessageService {
 				message.setStatusMessage(MessageStatus.DEFINIDA);
 			}
 
+			else {
+				message.setRetryCount(message.getRetryCount() + 1);
+				message.setStatusMessage(MessageStatus.NAOLIDA_IA);
+				message.setSectorMessageSector(MessageSector.INDEFINIDO);
+				message.setLastError("Setor nao encontrado");
+			}
 		} catch (Exception e) {
 			message.setRetryCount(message.getRetryCount() + 1);
 			message.setStatusMessage(MessageStatus.NAOLIDA_IA);
+			message.setSectorMessageSector(MessageSector.INDEFINIDO);
 			message.setLastError(e.getMessage());
 		}
 		return messageRepository.save(message);
