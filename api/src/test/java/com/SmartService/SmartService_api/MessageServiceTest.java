@@ -3,6 +3,8 @@ package com.SmartService.SmartService_api;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -60,7 +62,7 @@ class MessageServiceTest {
 	}
 
 	@Test
-	public void fakeErrors() {
+	public void shouldKeepSectorIndefinidoWhenKeywordNotFound() {
 		Message message = new Message(4L, "tecnologia", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 1,
 				"Nao definido");
 		when(messageRepository.save(message)).thenReturn(message);
@@ -69,8 +71,21 @@ class MessageServiceTest {
 		Assertions.assertEquals(MessageStatus.NAOLIDA_IA, message.getStatusMessage());
 		Assertions.assertEquals("Setor nao encontrado", message.getLastError());
 		verify(messageRepository).save(message);
-		System.out.println(message.getSectorMessageSector());
-		System.out.println(message.getStatusMessage());
-		System.out.println(message.getLastError());
+
 	}
+
+	@Test
+	public void retryPendingMessages() {
+		Message message = new Message(5L, "tecnologia", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 4,
+				"Setor nao encontrado");
+
+		when(messageRepository.findByStatusMessage(MessageStatus.NAOLIDA_IA)).thenReturn(List.of(message));
+
+		System.out.println(message.getStatusMessage());
+		 messageService.retryPendingMessages();
+		Assertions.assertEquals(MessageStatus.ERROR, message.getStatusMessage());
+		verify(messageRepository).save(message);
+		System.out.println(message.getStatusMessage());
+	}
+
 }

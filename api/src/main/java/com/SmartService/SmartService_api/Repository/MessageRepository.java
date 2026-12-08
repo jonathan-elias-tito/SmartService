@@ -10,6 +10,6 @@ import com.SmartService_api.Entities.MessageStatus;
 	public interface MessageRepository extends JpaRepository<Message, Long>{
 
 		List<Message> findByStatusMessage(MessageStatus statusMessage);
-	
+		
 		
 	}

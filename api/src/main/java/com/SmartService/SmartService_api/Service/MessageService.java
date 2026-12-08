@@ -99,7 +99,7 @@ public class MessageService {
 	public void retryPendingMessages() {
 		List<Message> list = findByStatusMessage(MessageStatus.NAOLIDA_IA);
 		for (Message obj : list) {
-			if (obj.getRetryCount() <= 3) {
+			if ( obj.getRetryCount() <= 3 ) {
 				try {
 					fakeIA(obj);
 					messageRepository.save(obj);
