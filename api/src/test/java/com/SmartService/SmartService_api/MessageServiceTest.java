@@ -75,17 +75,26 @@ class MessageServiceTest {
 	}
 
 	@Test
-	public void retryPendingMessages() {
+	public void shouldSetStatusToErrorWhenMaxRetriesExceeded() {
 		Message message = new Message(5L, "tecnologia", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 4,
 				"Setor nao encontrado");
 
 		when(messageRepository.findByStatusMessage(MessageStatus.NAOLIDA_IA)).thenReturn(List.of(message));
 
-		System.out.println(message.getStatusMessage());
-		 messageService.retryPendingMessages();
+		messageService.retryPendingMessages();
+		Assertions.assertEquals("Setor nao encontrado", message.getLastError());
 		Assertions.assertEquals(MessageStatus.ERROR, message.getStatusMessage());
 		verify(messageRepository).save(message);
-		System.out.println(message.getStatusMessage());
 	}
 
+	@Test
+	public void shouldRetryAndKeepStatusNaoLidaIaWhenWithinRetryLimit() {
+		Message message = new Message(6L, "tecnologia", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 3,
+				"Setor nao encontrado");
+		when(messageRepository.findByStatusMessage(MessageStatus.NAOLIDA_IA)).thenReturn(List.of(message));
+		messageService.retryPendingMessages();
+		Assertions.assertEquals(MessageStatus.NAOLIDA_IA, message.getStatusMessage());
+		Assertions.assertEquals(4, message.getRetryCount());
+		verify(messageRepository).save(message);
+	}
 }
