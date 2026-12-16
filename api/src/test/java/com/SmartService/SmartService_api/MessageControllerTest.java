@@ -1,0 +1,37 @@
+package com.SmartService.SmartService_api;
+
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
+
+import com.SmartService.SmartService_api.Controller.MessageController;
+import com.SmartService.SmartService_api.Service.MessageService;
+import com.SmartService_api.Entities.Message;
+import com.SmartService_api.Entities.MessageSector;
+import com.SmartService_api.Entities.MessageStatus;
+@ExtendWith(MockitoExtension.class)
+public class MessageControllerTest {
+	
+	@Mock
+MessageService messageService;
+@InjectMocks
+MessageController messageController;
+	
+	@Test
+	public void testepost () {
+		Message message= new Message(1L, "NULO", MessageStatus.NAOLIDA_IA, MessageSector.RH,2 , "NULO");
+		when(messageService.saveMessage(message)).thenReturn(message);
+	 ResponseEntity<Message> response = messageController.post(message);
+	 message = response.getBody();
+		Assertions.assertEquals(MessageStatus.NAOLIDA_IA, message.getStatusMessage());
+		verify(messageService).saveMessage(message);
+}}
