@@ -68,4 +68,4 @@ Status do Desenvolvimento
 
 [ ] Testes unitários na camada de serviço (JUnit 5 + Mockito)
 
-[ ] Endpoints REST no MessageController
+[ ] Endpoints REST no MessageController.
