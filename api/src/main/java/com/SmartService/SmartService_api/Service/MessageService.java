@@ -8,7 +8,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import com.SmartService.SmartService_api.Repository.MessageRepository;
-import com.SmartService.SmartService_api.SmartServiceApiApplication;
 import com.SmartService_api.Entities.Message;
 import com.SmartService_api.Entities.MessageSector;
 import com.SmartService_api.Entities.MessageStatus;

@@ -9,8 +9,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
+
 import org.springframework.http.ResponseEntity;
 
 import com.SmartService.SmartService_api.Controller.MessageController;
@@ -34,4 +33,7 @@ MessageController messageController;
 	 message = response.getBody();
 		Assertions.assertEquals(MessageStatus.NAOLIDA_IA, message.getStatusMessage());
 		verify(messageService).saveMessage(message);
-}}
+}
+	
+public 
+}
