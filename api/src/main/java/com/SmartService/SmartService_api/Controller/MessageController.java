@@ -27,9 +27,6 @@ public class MessageController {
 	@GetMapping("/{id}")
 	public  ResponseEntity<Message> get(@PathVariable Long id){
 		Message message = messageService.findById(id);
-if(message == null) {
-	throw new IllegalArgumentException("Error");
-}
 		return ResponseEntity.ok().body(message);	
 	}
 	
