@@ -3,6 +3,8 @@ package com.SmartService.SmartService_api;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.Optional;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -34,7 +36,7 @@ MessageController messageController;
 		verify(messageService).saveMessage(message);
 }
 	@Test
-public void get() {
+public void testget() {
 		Message message = new Message(2L, "Teste", MessageStatus.NAOLIDA_IA, MessageSector.INDEFINIDO, 1, "NULO");
 		when(messageService.findById(message.getId())).thenReturn(message);
 		 ResponseEntity<Message> messageID = messageController.get(message.getId());
@@ -43,5 +45,13 @@ public void get() {
 		verify(messageService).findById(response.getId());
 		System.out.println(messageID.getStatusCode());
 	}
-	
+	@Test
+	public void testErrorGet() {
+	    Long id = 9L;
+	    when(messageService.findById(id)).thenThrow(new IllegalArgumentException("Mensagem não encontrada"));
+
+	    Assertions.assertThrows(IllegalArgumentException.class, () -> messageController.get(id));
+
+	    verify(messageService).findById(id);
+	}
 }
